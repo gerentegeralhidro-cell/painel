@@ -1,5 +1,5 @@
 // Painel Hidro: guarda a "casca" do app para abrir rápido (os dados sempre vêm da internet)
-var CACHE = "painel-hidro-v1";
+var CACHE = "painel-hidro-v2";
 var ARQS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARQS); })); self.skipWaiting(); });
 self.addEventListener("activate", function (e) {

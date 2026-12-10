@@ -23,6 +23,12 @@
   .kpi{border-radius:10px;padding:10px 12px;color:#fff}
   .kpi .r{font-size:11px;font-weight:bold;letter-spacing:.05em;opacity:.9}
   .kpi .v{font-size:26px;font-weight:bold;line-height:1.1}
+  .kpi{cursor:pointer;transition:transform .1s}
+  .kpi:active{transform:scale(.97)}
+  .kpi.sel{outline:4px solid #0d2a5c;outline-offset:2px}
+  .kpi .t{font-size:10px;opacity:.8;margin-top:2px}
+  .filtro{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:14px;font-weight:bold;box-shadow:0 2px 6px rgba(13,42,92,.08)}
+  .filtro button{border:0;background:#1F4E78;color:#fff;border-radius:6px;padding:6px 10px;font-weight:bold}
   .k1{background:linear-gradient(120deg,#1F4E78,#2f6fb0)} .k2{background:linear-gradient(120deg,#137a49,#25b373)}
   .k3{background:linear-gradient(120deg,#b86b00,#e39a1c)} .k4{background:linear-gradient(120deg,#5b6b82,#8696ad)}
   .card{background:#fff;border-radius:10px;border-left:6px solid #1F4E78;padding:10px 12px;margin-bottom:9px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
@@ -73,7 +79,25 @@ var AVISO_NOITE = "";
   var esc = function (t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
   var cor = function (p) { return p >= 90 ? "#1f9a5f" : p >= 60 ? "#2f8fd0" : p >= 30 ? "#e39a1c" : "#d0453a"; };
   var media = function (l) { return l.length ? Math.round(l.reduce(function (a, x) { return a + x.avanco; }, 0) / l.length) : 0; };
-  var kpi = function (c, r, v) { return '<div class="kpi ' + c + '"><div class="r">' + r + '</div><div class="v">' + v + '</div></div>'; };
+  var filtro = null;   // quadro tocado: mostra só as obras/itens dele
+  var kpi = function (c, r, v) {
+    return '<div class="kpi ' + c + (filtro === c ? ' sel' : '') + '" data-f="' + c + '"><div class="r">' + r + '</div><div class="v">' + v +
+      '</div><div class="t">' + (filtro === c ? 'toque para ver todos' : 'toque para ver quais') + '</div></div>';
+  };
+  var TITULOS = { bProd: { k1: "Em produção", k2: "Em produção", k3: "Quase prontos (90%+)", k4: "Começando (até 30%)" },
+                  bObr:  { k1: "Em andamento", k2: "Em andamento", k3: "Concluídas", k4: "Término vencido" } };
+  var filtra = function (aba, l) {
+    if (!filtro) return l;
+    var f = aba === "bProd"
+      ? { k1: function () { return true; }, k2: function () { return true; },
+          k3: function (x) { return x.avanco >= 90; }, k4: function (x) { return x.avanco < 30; } }
+      : { k1: function (x) { return x.avanco < 100; }, k2: function (x) { return x.avanco < 100; },
+          k3: function (x) { return x.avanco >= 100; }, k4: function (x) { return vencida(x); } };
+    return l.filter(f[filtro]);
+  };
+  var faixa = function (aba, n) {
+    return filtro ? '<div class="filtro"><span>' + TITULOS[aba][filtro] + ': ' + n + '</span><button data-f="' + filtro + '">Ver todos</button></div>' : '';
+  };
   var vencida = function (x) {
     var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(x.termino || "");
     if (!m || x.avanco >= 100) return false;
@@ -102,12 +126,14 @@ var AVISO_NOITE = "";
       main.innerHTML = '<div class="kpis">' + kpi("k1", "EM PRODUÇÃO", it.length) + kpi("k2", "AVANÇO MÉDIO", media(it) + "%") +
         kpi("k3", "QUASE PRONTOS (90%+)", it.filter(function (x) { return x.avanco >= 90; }).length) +
         kpi("k4", "COMEÇANDO (ATÉ 30%)", it.filter(function (x) { return x.avanco < 30; }).length) + '</div>' +
-        (cartoes(it, false) || '<div class="vazio">Nenhum item em produção.</div>');
+        faixa(qual, filtra(qual, it).length) +
+        (cartoes(filtra(qual, it), false) || '<div class="vazio">Nenhum item aqui.</div>');
     } else if (qual === "bObr") {
       var ob = D.obras || [], an = ob.filter(function (x) { return x.avanco < 100; });
       main.innerHTML = '<div class="kpis">' + kpi("k1", "EM ANDAMENTO", an.length) + kpi("k2", "AVANÇO MÉDIO", media(an) + "%") +
         kpi("k3", "CONCLUÍDAS", ob.length - an.length) + kpi("k4", "TÉRMINO VENCIDO", ob.filter(vencida).length) + '</div>' +
-        (cartoes(ob, true) || '<div class="vazio">Nenhuma obra.</div>');
+        faixa(qual, filtra(qual, ob).length) +
+        (cartoes(filtra(qual, ob), true) || '<div class="vazio">Nenhuma obra aqui.</div>');
     } else {
       main.innerHTML = IMAGEM && IMAGEM.indexOf("IMAGEM_") !== 0
         ? '<a href="' + IMAGEM + '" target="_blank"><img id="imgDart" src="' + IMAGEM + '" alt="Painel Dartboard"></a>' +
@@ -119,9 +145,17 @@ var AVISO_NOITE = "";
   var TROCA_MINUTOS = 5, ORDEM = ["bProd", "bObr", "bDart"], atual = 0, timer = null;
   var agenda = function () {
     if (timer) clearInterval(timer);
-    timer = setInterval(function () { atual = (atual + 1) % ORDEM.length; mostra(ORDEM[atual]); }, TROCA_MINUTOS * 60000);
+    timer = setInterval(function () { atual = (atual + 1) % ORDEM.length; filtro = null; mostra(ORDEM[atual]); }, TROCA_MINUTOS * 60000);
   };
-  ORDEM.forEach(function (b, i) { document.getElementById(b).onclick = function () { atual = i; mostra(b); agenda(); }; });
+  ORDEM.forEach(function (b, i) { document.getElementById(b).onclick = function () { atual = i; filtro = null; mostra(b); agenda(); }; });
+  // toque num quadro: mostra só as obras/itens dele (toque de novo, ou em "Ver todos", volta)
+  main.addEventListener("click", function (ev) {
+    var q = ev.target.closest("[data-f]");
+    if (!q) return;
+    filtro = (filtro === q.getAttribute("data-f")) ? null : q.getAttribute("data-f");
+    mostra(ORDEM[atual]); agenda();
+    if (filtro) { var fx = main.querySelector(".filtro"); if (fx) fx.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
   mostra("bProd"); agenda();
   window.redesenhar = function () { var y = window.scrollY; mostra(ORDEM[atual]); window.scrollTo(0, y); if (confereAviso) confereAviso(); };
 
