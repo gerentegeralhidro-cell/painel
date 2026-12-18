@@ -38,6 +38,9 @@
   .cli{font-weight:bold;font-size:16px;margin-top:4px}
   .pro{font-size:13px;color:#33476a;margin-top:2px}
   .ter{font-size:12px;color:#b2410f;margin-top:3px}
+  .res{font-size:12.5px;color:#24324d;background:#f1f5fb;border-radius:8px;padding:6px 8px;margin-top:6px;line-height:1.35}
+  .res b{color:#0d5ea8}
+  .res .oc{color:#b2410f}
   .bar{display:flex;align-items:center;gap:8px;margin-top:8px}
   .tr{flex:1;height:12px;background:#dfe6ef;border-radius:8px;overflow:hidden}
   .fi{height:100%;border-radius:8px}
@@ -104,6 +107,13 @@ var AVISO_NOITE = "";
     var d = new Date(+m[3], +m[2] - 1, +m[1]), h = new Date(); h.setHours(0, 0, 0, 0);
     return d < h;
   };
+  // resumo do último relatório (arquivo resumos.json, atualizado pelo Claude a cada atualização)
+  var resumoDe = function (x) {
+    var R = (window.RESUMOS && window.RESUMOS.itens) || {}, n = function (t) { return String(t || "").trim().toUpperCase(); };
+    var r = R[n(x.codigo) + "|" + n(x.projeto)] || R[n(x.codigo) + "|" + n(x.cliente)] || R[n(x.codigo)];
+    if (!r) return "";
+    return '<div class="res"><b>' + esc(r.data) + '</b> – ' + esc(r.texto) + (r.ocorrencia ? ' <span class="oc">⚠ ' + esc(r.ocorrencia) + '</span>' : '') + '</div>';
+  };
   var cartoes = function (l, ter) {
     return l.map(function (x) {
       var p = Math.max(0, Math.min(100, x.avanco)), c = cor(p);
@@ -111,6 +121,7 @@ var AVISO_NOITE = "";
         '</span><span class="cod">' + esc(x.codigo) + '</span></div><div class="cli">' + esc(x.cliente) + '</div>' +
         '<div class="pro">' + esc(x.projeto) + '</div>' +
         (ter && x.termino ? '<div class="ter">Término previsto: ' + esc(x.termino) + '</div>' : '') +
+        resumoDe(x) +
         '<div class="bar"><div class="tr"><div class="fi" style="width:' + p + '%;background:' + c + '"></div></div>' +
         '<div class="pc" style="color:' + c + '">' + p + '%</div></div></div>';
     }).join("");
@@ -228,6 +239,11 @@ var AVISO_NOITE = "";
       });
     }).catch(function () { semRede.style.display = "block"; });
   };
+  var puxaResumos = function () {
+    fetch("resumos.json?x=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(function (j) { window.RESUMOS = j; if (window.redesenhar) window.redesenhar(); }).catch(function () {});
+  };
+  puxaResumos(); setInterval(puxaResumos, 300000);
   puxa(); setInterval(puxa, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) puxa(); });
 })();
