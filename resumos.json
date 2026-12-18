@@ -1,0 +1,54 @@
+{
+ "atualizado": "18/12/2026 20:30",
+ "itens": {
+  "187": {
+   "data": "17/12",
+   "texto": "Ferragens da indústria colocadas; equipamentos chegaram; começou a reforma das formas.",
+   "ocorrencia": "Sem relatório em 18/12 (equipe faltou)."
+  },
+  "193": {
+   "data": "30/10",
+   "texto": "Bomba elevatória instalada.",
+   "ocorrencia": "Quadro aguardando alimentação elétrica."
+  },
+  "201": {
+   "data": "05/12",
+   "texto": "Aeração e elevatória 100%; quadro e sopradores finalizando."
+  },
+  "417": {
+   "data": "17/12",
+   "texto": "Cabos das bombas, tomadas e iluminação passados; tubulações laminadas; guarda-corpo montado; piso intertravado corrigido.",
+   "ocorrencia": "Relatórios de 16 e 18/12 cobrados."
+  },
+  "517": {
+   "data": "18/12",
+   "texto": "Tanque 1 a 60% (5 de 9 etapas): parte superior levantada, lixamento e ponteamento para a laminação."
+  },
+  "538": {
+   "data": "16/12",
+   "texto": "Fundo reforçado nos 6 tanques; 3 bocas de visita e 3 tubos laminados.",
+   "ocorrencia": "Sem relatório em 17 e 18/12. Pintura de 4 tanques fica para o próximo ano."
+  },
+  "565": {
+   "data": "18/12",
+   "texto": "Começou a recuperação dos tanques danificados; fundos laminados com reforço na base; tanques 1 e 2 interligados. Falta ligar o tanque 3 ao 2."
+  },
+  "583|3.TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD": {
+   "data": "12/12",
+   "texto": "Acabamento, banho de isoftálica e pintura em andamento (94%). Sem relatório desde então."
+  },
+  "583|1.REATOR ANAERÓBIO DE FLUXO ASCENDENTE UASB": {
+   "data": "18/12",
+   "texto": "Defletor, cone, calha e tubos, tampa e pescoço em andamento; lixamento e revestimento dos tubos (4 de 11 etapas).",
+   "ocorrencia": "Faltou material – parado em 56% há 2 dias."
+  },
+  "605|1.BIODIGESTOR EM PRFV": {
+   "data": "18/12",
+   "texto": "Costado e fundo prontos; emendas, coluna interna, câmara de mídias e tampa em andamento (2 de 9 etapas)."
+  },
+  "605|2.SUMIDOURO EM PRFV": {
+   "data": "17/12",
+   "texto": "Peças do sumidouro em fabricação (sem % informado)."
+  }
+ }
+}
