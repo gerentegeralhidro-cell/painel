@@ -1,9 +1,9 @@
 {
- "atualizado": "23/12/2026 11:05",
+ "atualizado": "23/12/2026 20:10",
  "itens": {
   "187": {
-   "data": "22/12",
-   "texto": "Armação do poço da elevatória 100%; próximo passo é concretar o fundo (25 cm) e colocar as formas."
+   "data": "23/12",
+   "texto": "Ferro cortado e dobrado; complemento de um lado da parede montado; trecho limpo."
   },
   "193": {
    "data": "30/10",
@@ -15,13 +15,13 @@
    "texto": "Aeração e elevatória 100%; quadro e sopradores finalizando."
   },
   "417": {
-   "data": "22/12",
-   "texto": "Estação finalizada e testada: casa de química, sopradores, quadro, elevatórias e registro geral. 1º tanque recebendo efluente para conferir vazamento.",
-   "ocorrencia": "Pendente: vazamento nas válvulas de retenção da caixa de registro."
+   "data": "23/12",
+   "texto": "ETE em funcionamento automático. Tanques pintados; vazamentos da caixa de registro e da elevatória corrigidos.",
+   "ocorrencia": "Falta retocar as tubulações de preto e finalizar o guarda-corpo."
   },
   "517": {
-   "data": "22/12",
-   "texto": "Tanque 1 com laminação interna feita. Tanque 2 com as duas partes prontas; falta só a interligação entre elas."
+   "data": "23/12",
+   "texto": "Tanque 1 a 72% (tampas e bocas de visita prontas). Tanque 2 a 59% (laminação interna e emendas em andamento)."
   },
   "538": {
    "data": "22/12",
@@ -29,9 +29,9 @@
    "ocorrencia": "Previsão de retorno: janeiro/2027."
   },
   "565": {
-   "data": "22/12",
-   "texto": "Placas modulares lixadas, aparafusadas, laminadas e colocadas no lugar.",
-   "ocorrencia": "Na indústria, tubos e flanges do reservatório 565 em preparo (0%)."
+   "data": "23/12",
+   "texto": "Placas posicionadas e marcadas, emassamento entre placas e laminação inferior.",
+   "ocorrencia": "Na indústria: tubos e flanges do reservatório 565 com início do acabamento (0%)."
   },
   "583|3.TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD": {
    "data": "12/12",
@@ -39,12 +39,13 @@
    "ocorrencia": "Sem relatório desde 12/12."
   },
   "583|1.REATOR ANAERÓBIO DE FLUXO ASCENDENTE UASB": {
-   "data": "22/12",
-   "texto": "Defletor, cone, suportes, tubulações e semitampo/pescoço em andamento; rebarba e lixamento da parte superior do defletor (4 de 13 etapas, 49%)."
+   "data": "23/12",
+   "texto": "Pré-montagem das duas partes do defletor; cone, suportes, tubulações e semitampo em andamento (4 de 13 etapas, 49%).",
+   "ocorrencia": "Atraso de ~2 h por interferência de compras/projetos; laminação interna não concluída."
   },
   "605|1.BIODIGESTOR EM PRFV": {
-   "data": "22/12",
-   "texto": "Câmara de mídias pronta; nervuramento, tubulações e tampa em andamento (5 de 9 etapas, 75%).",
+   "data": "23/12",
+   "texto": "Nervuramento terminado (8 de 9 etapas, 90%).",
    "ocorrencia": "Rebitadeira inadequada para o serviço."
   },
   "605|2.SUMIDOURO EM PRFV": {
