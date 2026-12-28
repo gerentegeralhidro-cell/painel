@@ -1,5 +1,5 @@
 {
- "atualizado": "28/12/2026 19:55",
+ "atualizado": "28/12/2026 20:00",
  "itens": {
   "187": {
    "data": "28/12",
@@ -30,8 +30,7 @@
   },
   "565": {
    "data": "28/12",
-   "texto": "Laminação entre as placas e laminação lateral; aperto de parafusos e lixamento.",
-   "ocorrencia": "Na indústria: quadro elétrico da obra a 60% (Ivaldo, 28/12)."
+   "texto": "Laminação entre as placas e laminação lateral; aperto de parafusos e lixamento."
   },
   "583|3.TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD": {
    "data": "12/12",
@@ -55,6 +54,10 @@
   "607|1.RESERVATÓRIO PARA ÁGUA BRUTA 10MIL LITROS": {
    "data": "28/12",
    "texto": "Pedido lançado em 23/12; fabricação prevista de 28/12 a 21/01 (entrega 22/01/2027)."
+  },
+  "578|4.QUADRO DE COMANDO DA ETA": {
+   "data": "28/12",
+   "texto": "Quadro elétrico da obra BS Ville a 60% (relatório do Ivaldo)."
   }
  }
 }
