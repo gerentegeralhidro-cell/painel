@@ -1,10 +1,10 @@
 {
- "atualizado": "30/12/2026 11:00",
+ "atualizado": "30/12/2026 20:00",
  "itens": {
   "187": {
    "data": "29/12",
    "texto": "Marcação da caixa (170 x 125); formas alinhadas com o recobrimento; início da quebra do piso; escoras presas retiradas.",
-   "ocorrencia": "Concretagem do fundo prevista para janeiro."
+   "ocorrencia": "Sem relatório em 30/12."
   },
   "193": {
    "data": "30/10",
@@ -36,7 +36,8 @@
   },
   "517": {
    "data": "28/12",
-   "texto": "Emenda laminada por fora (100%) e por dentro (95%); parte da tampa do 3º tanque concluída."
+   "texto": "Emenda laminada por fora (100%) e por dentro (95%); parte da tampa do 3º tanque concluída.",
+   "ocorrencia": "Sem relatório em 29/12 e 30/12 (cobrado)."
   },
   "538": {
    "data": "28/12",
@@ -44,8 +45,8 @@
    "ocorrencia": "Pintura e conferência de vazamento previstas para janeiro/2027."
   },
   "565": {
-   "data": "29/12",
-   "texto": "Limpeza da área, lixamento, laminação nas placas e recebimento de materiais na obra."
+   "data": "30/12",
+   "texto": "Lixamento, laminação nas placas e retirada dos parafusos entre as divisórias para recorte e laminação."
   },
   "583|3.TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD": {
    "data": "12/12",
@@ -53,9 +54,8 @@
    "ocorrencia": "Sem relatório desde 12/12."
   },
   "583|1.REATOR ANAERÓBIO DE FLUXO ASCENDENTE UASB": {
-   "data": "29/12",
-   "texto": "Encaixe do defletor dentro do tanque; cone, suportes, tubulações, semitampo/pescoço, boca de visita e lavador de gases em andamento (5 de 13 etapas, 55%).",
-   "ocorrencia": "Faltou material; equipe e um colaborador desviados (corte de material)."
+   "data": "30/12",
+   "texto": "Semitampo e pescoço terminados; cone, suportes, tubulações, calha do separador, boca de visita e lavador de gases em andamento (7 de 13 etapas, 66%)."
   },
   "605|1.BIODIGESTOR EM PRFV": {
    "data": "28/12",
@@ -71,8 +71,8 @@
    "texto": "Pedido lançado em 23/12; fabricação prevista de 28/12 a 21/01 (entrega 22/01/2027)."
   },
   "578|4.QUADRO DE COMANDO DA ETA": {
-   "data": "28/12",
-   "texto": "Quadro elétrico da obra BS Ville a 60% (relatório do Ivaldo)."
+   "data": "30/12",
+   "texto": "Obra (Júnior): tanques posicionados e barrilete das bombas montado. Quadro elétrico a 60% (relatório do Ivaldo, 28/12)."
   }
  }
 }
