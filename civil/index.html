@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civil Hidro</title>
+<!-- App "Civil Hidro": tela do setor no celular. Os dados vêm do Google Apps Script, que recebe da planilha a cada 3 minutos. -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F4E78">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#0d2a5c}
+  header{position:sticky;top:0;z-index:5;background:#1F4E78;color:#fff;padding:12px 14px 10px}
+  header h1{margin:0;font-size:19px}
+  header .atu{font-size:13px;opacity:.9;margin-top:3px}
+  header .res{font-size:13px;font-weight:bold;margin-top:4px;color:#7fe3b0;white-space:pre-wrap}
+  .modos{display:flex;gap:8px;margin-top:10px}
+  .modos button{flex:1;border:0;border-radius:8px;padding:8px;font-weight:bold;font-size:14px;background:#2f6fb0;color:#cfe0f2}
+  .modos button.on{background:#7fe3b0;color:#0d2a5c}
+  main{padding:12px}
+  .card{background:#fff;border-radius:10px;border-left:6px solid #1F4E78;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
+  .lin1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .ped{background:#1F4E78;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;font-size:13px;white-space:nowrap}
+  .sit{font-size:12px;font-weight:bold;color:#5a6b85;text-align:right}
+  .cli{font-weight:bold;font-size:16px;margin-top:6px}
+  .des{font-size:13px;color:#33476a;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{border-radius:7px;padding:4px 8px;font-size:12px;background:#eef2f7;color:#0d2a5c;line-height:1.25}
+  .chip b{display:block;font-size:10px;font-weight:bold;opacity:.75;text-transform:uppercase;letter-spacing:.03em}
+  .chip span{font-size:14px;font-weight:bold}
+  .secao{margin:16px 2px 8px;font-size:13px;font-weight:bold;color:#5a6b85;letter-spacing:.05em}
+  .vazio{text-align:center;color:#5a6b85;padding:30px 0}
+  #tab{overflow-x:auto;background:#fff;border-radius:8px}
+  #tab table{border-collapse:collapse;font-size:12px}
+  #tab td{border:1px solid #c9d3df;padding:4px 6px;white-space:nowrap}
+  #tab tr.cab td{border-color:#fff;text-align:center}
+  .dica{font-size:12px;color:#5a6b85;text-align:center;margin:8px 0 0}
+  #semRede{display:none;background:#fde2e1;color:#8a1c14;font-size:13px;padding:8px 14px;text-align:center}
+  #avisoCel{display:none;position:fixed;inset:0;z-index:20;background:#0d2a52;align-items:center;justify-content:center;flex-direction:column}
+  #avisoCel img{max-width:100%;max-height:92vh;object-fit:contain}
+  #avisoCel .fechar{color:#cfe0f2;font-size:13px;margin-top:8px}
+  #pedeChave{display:none;position:fixed;inset:0;z-index:30;background:#1F4E78;color:#fff;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  #pedeChave input{font-size:18px;padding:10px;border-radius:8px;border:0;width:100%;max-width:320px;margin:14px 0}
+  #pedeChave button{font-size:17px;font-weight:bold;padding:10px 28px;border-radius:8px;border:0;background:#7fe3b0;color:#0d2a5c}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="tit">SETOR CIVIL</h1>
+  <div class="atu" id="atu">Carregando...</div>
+  <div class="res" id="res"></div>
+  <div class="modos"><button id="mCard" class="on">Cartões</button><button id="mTab">Tabela</button></div>
+</header>
+<div id="semRede">Sem conexão. Mostrando os últimos dados recebidos.</div>
+<main id="conteudo"></main>
+<div id="pedeChave"><h2>Civil Hidro</h2><div>Digite a chave de acesso do painel:</div><input id="campoChave" autocomplete="off"><button id="okChave">Entrar</button></div>
+<div id="avisoCel"><img id="avisoImg" alt="Aviso"><div class="fechar">Toque para fechar</div></div>
+<script>
+var SETOR = "civil";          // nome do item no Google: producao, compras ou civil
+var AV = { aviso1: "", aviso2: "", aviso3: "", aviso4: "", aviso5: "", aviso6: "", noite: "" };
+(function () {
+  var D = null, modo = "card";
+  try { modo = localStorage.getItem("modo_" + SETOR) || "card"; } catch (e) {}
+  var main = document.getElementById("conteudo");
+  var esc = function (t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  var ZEBRA = /^#(EAF1FB|FFFFFF)$/i;
+
+  var cartoes = function () {
+    var h = "", cab = null, nSec = 0, nCard = 0;
+    (D.linhas || []).forEach(function (L) {
+      if (L.cab) { cab = L.c.map(function (c) { return c[0]; }); if (nSec++ > 0) h += '<div class="secao">' + esc(cab[0]) + ' · ' + esc(cab[1] || "") + '</div>'; return; }
+      var v = L.c; if (!v.some(function (c) { return String(c[0]).trim(); })) return;
+      var idx = function (re) { for (var i = 0; i < (cab || []).length; i++) if (re.test(cab[i])) return i; return -1; };
+      var iP = idx(/pedido/i), iC = idx(/cliente/i), iD = idx(/descri/i), iS = idx(/situa/i);
+      if (iP < 0) iP = 0; if (iC < 0) iC = 1;
+      var chips = v.map(function (c, i) {
+        if (i === iP || i === iC || i === iD || i === iS || !String(c[0]).trim()) return "";
+        var bg = c[1] && !ZEBRA.test(c[1]) ? c[1] : "#eef2f7", cor = c[2] && c[2] !== "#000000" ? c[2] : "#0d2a5c";
+        return '<div class="chip" style="background:' + bg + ';color:' + cor + '"><b>' + esc(cab ? cab[i] : "") + '</b><span>' + esc(c[0]) + '</span></div>';
+      }).join("");
+      nCard++;
+      h += '<div class="card"><div class="lin1"><span class="ped">' + esc(v[iP][0]) + '</span><span class="sit">' + (iS >= 0 ? esc(v[iS][0]) : "") + '</span></div>' +
+           '<div class="cli">' + esc(v[iC][0]) + '</div>' + (iD >= 0 ? '<div class="des">' + esc(v[iD][0]) + '</div>' : "") +
+           '<div class="chips">' + chips + '</div></div>';
+    });
+    return nCard ? h : '<div class="vazio">Nenhum pedido aqui.</div>';
+  };
+  var tabela = function () {
+    var h = "", primeira = true;
+    (D.linhas || []).forEach(function (L) {
+      if (L.cab && !primeira) h += '<tr><td colspan="11" style="border:none;height:10px"></td></tr>';
+      if (L.cab) primeira = false;
+      h += '<tr' + (L.cab ? ' class="cab"' : '') + '>' + L.c.map(function (c) {
+        return '<td style="' + (c[1] ? "background:" + c[1] + ";" : "") + "color:" + (c[2] || "#000") + ";" + (c[3] ? "font-weight:bold;" : "") +
+               "text-align:" + ({ c: "center", r: "right" }[c[4]] || "left") + '">' + esc(c[0]) + "</td>";
+      }).join("") + "</tr>";
+    });
+    return '<div id="tab"><table>' + h + '</table></div><p class="dica">Arraste para o lado para ver todas as colunas. Deitar o celular ajuda.</p>';
+  };
+  var mostra = function () {
+    document.getElementById("mCard").className = modo === "card" ? "on" : "";
+    document.getElementById("mTab").className = modo === "tab" ? "on" : "";
+    if (!D) return;
+    document.getElementById("tit").textContent = D.titulo || document.getElementById("tit").textContent;
+    document.getElementById("atu").textContent = D.atualizado || "";
+    document.getElementById("res").textContent = D.resumo || "";
+    main.innerHTML = modo === "card" ? cartoes() : tabela();
+  };
+  document.getElementById("mCard").onclick = function () { modo = "card"; try { localStorage.setItem("modo_" + SETOR, modo); } catch (e) {} mostra(); };
+  document.getElementById("mTab").onclick = function () { modo = "tab"; try { localStorage.setItem("modo_" + SETOR, modo); } catch (e) {} mostra(); };
+  window.novosDados = function (txt) {
+    try { window.DADOS_TELA = null; new Function(txt)(); if (window.DADOS_TELA) { D = window.DADOS_TELA; var y = window.scrollY; mostra(); window.scrollTo(0, y); } } catch (e) {}
+  };
+  mostra();
+
+  // ---------- avisos: os mesmos das telas da TV ----------
+  var HORAS = [8, 9, 10, 11, 13, 14, 15, 16];
+  var GRANDES = [{ n: "aviso1", m: 0 }, { n: "aviso2", m: 20 }, { n: "aviso3", m: 40 }];   // 4 minutos cada
+  var CURTOS = [{ n: "aviso4", m: 15 }, { n: "aviso5", m: 35 }, { n: "aviso6", m: 55 }];   // 1 minuto cada
+  var caixa = document.getElementById("avisoCel"), aimg = document.getElementById("avisoImg");
+  var mostrando = "", fechado = "";
+  caixa.onclick = function () { fechado = mostrando; caixa.style.display = "none"; };
+  window.confereAviso = function () {
+    var d = new Date(), h = d.getHours(), mi = d.getMinutes(), chave = "", src = "";
+    if (h >= 20 || h < 5) { chave = "noite-" + (h >= 20 ? d.toDateString() : new Date(d - 864e5).toDateString()); src = AV.noite; }
+    else if (HORAS.indexOf(h) >= 0) {
+      GRANDES.forEach(function (a) { if (mi >= a.m && mi < a.m + 4 && AV[a.n]) { chave = h + a.n; src = AV[a.n]; } });
+      CURTOS.forEach(function (a) { if (mi === a.m && AV[a.n]) { chave = h + a.n; src = AV[a.n]; } });
+    }
+    if (chave && src && chave !== fechado) { if (mostrando !== chave) { aimg.src = src; mostrando = chave; } caixa.style.display = "flex"; }
+    else { caixa.style.display = "none"; if (!chave) mostrando = ""; }
+  };
+  confereAviso(); setInterval(confereAviso, 15000);
+})();
+</script>
+<script>
+// ---------- busca os dados novos sozinho (a cada 1 minuto) ----------
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbyOx2YzML47apOlaHU9turFHRAlcEFI5e2rexq0b5xCSUpVqnfNeGFaPDrh-zTOUL4_/exec";
+  var CHAVE = "", vers = {};
+  try {
+    var m = /[?&]k=([^&#]+)/.exec(location.search);
+    if (m) { localStorage.setItem("chavePainel", decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname); }
+    CHAVE = localStorage.getItem("chavePainel") || "";
+  } catch (e) {}
+  if (!CHAVE) {
+    document.getElementById("pedeChave").style.display = "flex";
+    document.getElementById("okChave").onclick = function () {
+      var v = document.getElementById("campoChave").value.trim();
+      if (v) { try { localStorage.setItem("chavePainel", v); } catch (e) {} location.reload(); }
+    };
+    return;
+  }
+  var get = function (q) { return fetch(API + "?k=" + encodeURIComponent(CHAVE) + "&" + q, { cache: "no-store" }).then(function (r) { return r.json(); }); };
+  var QUERO = [SETOR, "aviso1", "aviso2", "aviso3", "aviso4", "aviso5", "aviso6", "noite"];
+  var semRede = document.getElementById("semRede");
+  var puxa = function () {
+    get("api=versoes").then(function (v) {
+      semRede.style.display = "none";
+      if (v && v.erro) { try { localStorage.removeItem("chavePainel"); } catch (e) {} location.reload(); return; }
+      QUERO.forEach(function (nome) {
+        if (v[nome] && v[nome] !== vers[nome]) {
+          get("api=item&n=" + nome).then(function (r) {
+            vers[nome] = v[nome];
+            var txt = (r && r.txt) || "", vazio = txt.length < 30;
+            if (nome === SETOR) { if (!vazio) novosDados(txt); }
+            else { AV[nome] = vazio ? "" : txt; confereAviso(); }
+          });
+        }
+      });
+      if (!v[SETOR]) document.getElementById("atu").textContent = "Aguardando a planilha enviar os dados deste setor...";
+    }).catch(function () { semRede.style.display = "block"; });
+  };
+  puxa(); setInterval(puxa, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) puxa(); });
+})();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
