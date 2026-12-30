@@ -1,10 +1,10 @@
 {
- "atualizado": "28/12/2026 20:00",
+ "atualizado": "30/12/2026 11:00",
  "itens": {
   "187": {
-   "data": "28/12",
-   "texto": "Alguns pontos retomados; formas reformadas e colocadas no local.",
-   "ocorrencia": "Concretagem do fundo só em janeiro (informado pelo Davi)."
+   "data": "29/12",
+   "texto": "Marcação da caixa (170 x 125); formas alinhadas com o recobrimento; início da quebra do piso; escoras presas retiradas.",
+   "ocorrencia": "Concretagem do fundo prevista para janeiro."
   },
   "193": {
    "data": "30/10",
@@ -15,9 +15,24 @@
    "data": "05/12",
    "texto": "Aeração e elevatória 100%; quadro e sopradores finalizando."
   },
+  "401": {
+   "data": "29/12",
+   "texto": "Avaliação: vazamento em torneira do 1º tanque; microvazamentos nas 4 torneiras e no lavador de gases do 3º tanque.",
+   "ocorrencia": "Aguardando esvaziamento dos tanques para os reparos."
+  },
   "417": {
    "data": "28/12",
    "texto": "Obra com 98% – só aguardando os testes."
+  },
+  "452": {
+   "data": "29/12",
+   "texto": "O&M: vazamento da tampa da boca de visita reparado.",
+   "ocorrencia": "Pendentes: iluminação da sala do gerador, microvazamento na 3ª torneira da pia e adesivos."
+  },
+  "458": {
+   "data": "29/12",
+   "texto": "Teste da bomba centrífuga: não deu vazão e pressão.",
+   "ocorrencia": "Trocar por bomba igual à do pulmão (centrífuga 1 CV)."
   },
   "517": {
    "data": "28/12",
@@ -29,8 +44,8 @@
    "ocorrencia": "Pintura e conferência de vazamento previstas para janeiro/2027."
   },
   "565": {
-   "data": "28/12",
-   "texto": "Laminação entre as placas e laminação lateral; aperto de parafusos e lixamento."
+   "data": "29/12",
+   "texto": "Limpeza da área, lixamento, laminação nas placas e recebimento de materiais na obra."
   },
   "583|3.TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD": {
    "data": "12/12",
@@ -38,9 +53,9 @@
    "ocorrencia": "Sem relatório desde 12/12."
   },
   "583|1.REATOR ANAERÓBIO DE FLUXO ASCENDENTE UASB": {
-   "data": "28/12",
-   "texto": "Defletor terminado; cone, suportes, tubulações, semitampo/pescoço, calha, tambores, bocas de visita e tampas em andamento (5 de 13 etapas, 53%).",
-   "ocorrencia": "Desvio de um colaborador para o carregamento do caminhão."
+   "data": "29/12",
+   "texto": "Encaixe do defletor dentro do tanque; cone, suportes, tubulações, semitampo/pescoço, boca de visita e lavador de gases em andamento (5 de 13 etapas, 55%).",
+   "ocorrencia": "Faltou material; equipe e um colaborador desviados (corte de material)."
   },
   "605|1.BIODIGESTOR EM PRFV": {
    "data": "28/12",
